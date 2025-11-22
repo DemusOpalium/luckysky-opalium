@@ -1,47 +1,43 @@
-name: LuckySky
-main: de.opalium.luckysky.LuckySkyPlugin
-version: 1.2.1
+name: OpaliumTrade
+main: de.opalium.trade.OpaliumTradePlugin
+version: ${version}
+description: ${description}
 api-version: '1.21'
 author: DemusOpalium
-softdepend: [Multiverse-Core, PlaceholderAPI, Essentials, ProtocolLib]
+softdepend: [Essentials, Vault, LuckPerms, Multiverse-Core]
 commands:
-  ls:
-    description: LuckySky base command
-    aliases: [luckysky]
-    usage: /ls <start|stop|reset|gui|reload|duels>
-    permission: opalium.luckysky.base
-  arena:
-    description: Manage the LuckySky arena runtime
-    usage: /arena
-    permission: opalium.luckysky.arena
-  duelsui:
-    description: Opens the LuckySky duels interface
-    usage: /duelsui
-    permission: opalium.luckysky.duels.mod
+  opalshop:
+    description: Öffnet den Opalium Sell-Shop.
+    usage: /opalshop
+    permission: opalium.sellshop.use
+  opalauction:
+    description: Öffnet das Opalium Auktionshaus.
+    usage: /opalauction
+    permission: opalium.auction.use
 permissions:
-  opalium.luckysky.base:
-    description: Allows using the /luckysky command
-    default: true
-  opalium.luckysky.admin:
-    description: Allows administrative LuckySky actions such as /ls reload
+  opalium.sellshop.use:
+    description: Erlaubt das Öffnen des Sell-Shops.
+    default: false
+  opalium.sellshop.sell:
+    description: Erlaubt Verkäufe über den Sell-Shop.
+    default: false
+    children:
+      opalium.sellshop.use: true
+  opalium.sellshop.sell.hand:
+    description: Erlaubt den Verkauf des Items in der Main-Hand über den Sell-Shop.
+    default: false
+    children:
+      opalium.sellshop.sell: true
+  opalium.sellshop.sell.all:
+    description: Erlaubt den Verkauf aller Items über den Sell-Shop.
+    default: false
+    children:
+      opalium.sellshop.sell: true
+  opalium.auction.use:
+    description: Erlaubt das Öffnen des Auktionshaus-GUIs.
+    default: false
+  opalium.auction.manage:
+    description: Erlaubt die Verwaltung des Auktionshauses.
     default: op
     children:
-      opalium.luckysky.base: true
-  opalium.luckysky.arena:
-    description: Allows managing the LuckySky arena runtime via /arena
-    default: op
-    children:
-      opalium.luckysky.base: true
-  opalium.luckysky.duels.use:
-    description: Allows /ls duels to interact with LuckySky duels
-    default: true
-    children:
-      opalium.luckysky.base: true
-  opalium.luckysky.duels.mod:
-    description: Allows moderating LuckySky duels with /duelsui
-    default: op
-    children:
-      opalium.luckysky.duels.use: true
-  luckysky.gui.players:
-    description: Allows opening the LuckySky player GUI
-    default: true
+      opalium.auction.use: true
