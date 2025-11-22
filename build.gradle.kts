@@ -3,11 +3,12 @@ import org.gradle.language.jvm.tasks.ProcessResources
 
 plugins {
     `java`
+    id("com.github.johnrengelman.shadow") version "8.1.1"
 }
 
 group = "de.opalium"
-version = "0.1.0-SNAPSHOT"
-description = "Paper plugin for LuckySky (start/stop/reset, safe platform, wipes, wither, GUI)"
+version = "1.0.0"
+description = "OpaliumTrade - Sell-Shop und Auktionshaus für Opalium Haven"
 
 java {
     toolchain {
@@ -19,11 +20,14 @@ java {
 repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
+    maven("https://repo.essentialsx.net/releases/")
 }
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT")
-    // TODO: später LuckPerms, Multiverse etc. als compileOnly hinzufügen
+    compileOnly("net.essentialsx:EssentialsX:2.21.0")
+    compileOnly("com.github.MilkBowl:VaultAPI:1.7.1")
+
     testImplementation("io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT")
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.2")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.10.2")
@@ -70,7 +74,17 @@ tasks.named<ProcessResources>("processResources") {
 }
 
 tasks.jar {
-    archiveBaseName.set("LuckySky-Opalium")
+    archiveBaseName.set("OpaliumTrade")
+}
+
+tasks.shadowJar {
+    archiveClassifier.set("")
+    archiveBaseName.set("OpaliumTrade")
+    mergeServiceFiles()
+}
+
+tasks.build {
+    dependsOn(tasks.shadowJar)
 }
 
 tasks.test {
